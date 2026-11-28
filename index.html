@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><title>Shopee OAuth Callback</title></head>
+<body style="font-family: Arial, 'Malgun Gothic', sans-serif; padding: 32px;">
+  <h2>Shopee 인증 코드 확인</h2>
+  <p>아래 값을 복사해 프로그램에 붙여넣으세요.</p>
+  <pre id="out" style="background:#f1f5f9; padding:16px; border-radius:8px;"></pre>
+  <script>
+    const p = new URLSearchParams(location.search);
+    document.getElementById('out').textContent = JSON.stringify({
+      code: p.get('code'),
+      shop_id: p.get('shop_id'),
+      main_account_id: p.get('main_account_id')
+    }, null, 2);
+  </script>
+</body>
+</html>
